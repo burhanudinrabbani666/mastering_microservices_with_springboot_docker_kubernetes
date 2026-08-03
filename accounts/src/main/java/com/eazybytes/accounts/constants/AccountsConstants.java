@@ -1,4 +1,4 @@
-package com.eazybytes.constants;
+package com.eazybytes.accounts.constants;
 
 public class AccountsConstants {
 

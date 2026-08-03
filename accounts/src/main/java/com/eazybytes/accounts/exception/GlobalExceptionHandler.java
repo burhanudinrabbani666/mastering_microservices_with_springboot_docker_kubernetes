@@ -25,4 +25,16 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorResponseDto, HttpStatus.CONFLICT);
     }
 
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponseDto> ResourceNotFoundException(
+            ResourceNotFoundException exception, WebRequest webRequest) {
+        ErrorResponseDto errorResponseDto = new ErrorResponseDto();
+        errorResponseDto.setApiPath(webRequest.getDescription(false));
+        errorResponseDto.setErrorCode(HttpStatus.NOT_FOUND);
+        errorResponseDto.setErrorMessage(exception.getMessage());
+        errorResponseDto.setErrorTime(LocalDateTime.now());
+
+        return new ResponseEntity<>(errorResponseDto, HttpStatus.NOT_FOUND);
+    }
+
 }
