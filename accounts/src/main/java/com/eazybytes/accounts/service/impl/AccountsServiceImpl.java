@@ -4,9 +4,6 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.Random;
 
-import javax.management.RuntimeErrorException;
-
-import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 
 import com.eazybytes.accounts.common.ErrorMessages;
@@ -42,7 +39,6 @@ public class AccountsServiceImpl implements IAccountsService {
 
         Customer customer = CustomerMapper.mapToCustomer(customerDto, new Customer());
         customer.setCreatedAt(LocalDateTime.now());
-        customer.setCreatedBy("anonymous");
 
         Customer savedCustomer = this.customerRepository.save(customer);
         this.accountsRepository.save(this.createNewAccount(savedCustomer));
@@ -105,7 +101,6 @@ public class AccountsServiceImpl implements IAccountsService {
         newAccount.setAccountType(AccountsConstants.SAVINGS);
         newAccount.setBranchAddress(AccountsConstants.ADDRESS);
         newAccount.setCreatedAt(LocalDateTime.now());
-        newAccount.setCreatedBy("anonymous");
 
         return newAccount;
     }
