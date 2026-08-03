@@ -6,9 +6,21 @@ public interface IAccountsService {
 
     /**
      * 
-     * @param customerDto
+     * @param customerDto - CustomerDto Object
      */
     void createAccount(CustomerDto customerDto);
 
+    /**
+     * 
+     * @param mobileNumber - Input mobileNumber
+     * @return Accounts Details based on given mobileNumber
+     */
     CustomerDto fetchAccount(String mobileNumber);
+
+    /**
+     * 
+     * @param customerDto - CustomerDto Object
+     * @return boolean indicating Account Details is successful or not
+     */
+    boolean updateCustomer(CustomerDto customerDto);
 }

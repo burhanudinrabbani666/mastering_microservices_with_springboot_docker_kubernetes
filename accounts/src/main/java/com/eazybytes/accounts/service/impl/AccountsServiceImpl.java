@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.Random;
 
+import javax.management.RuntimeErrorException;
+
 import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 
@@ -58,6 +60,30 @@ public class AccountsServiceImpl implements IAccountsService {
         CustomerDto customerDto = CustomerMapper.mapToCustomerDto(customer, new CustomerDto());
         customerDto.setAccountsDto(AccountsMapper.mapToAccountDto(accounts, new AccountsDto()));
         return customerDto;
+    }
+
+    @Override
+    public boolean updateCustomer(CustomerDto customerDto) {
+        boolean isUpdated = false;
+        AccountsDto accountsDto = customerDto.getAccountsDto();
+        if (accountsDto == null) {
+            return isUpdated;
+        }
+
+        String accountNumber = accountsDto.getAccountNumber().toString();
+        Accounts accounts = this.accountsRepository.findById(accountsDto.getAccountNumber()).orElseThrow(
+                () -> new ResourceNotFoundException("Account", "accountnumber", accountNumber));
+        AccountsMapper.mapToAccount(accountsDto, accounts);
+        accounts = this.accountsRepository.save(accounts);
+
+        Long customerId = accounts.getCustomerId();
+        Customer customer = this.customerRepository.findById(customerId).orElseThrow(
+                () -> new ResourceNotFoundException("Customer", "customerId", customerId.toString()));
+        CustomerMapper.mapToCustomer(customerDto, customer);
+        this.customerRepository.save(customer);
+        isUpdated = true;
+
+        return isUpdated;
     }
 
     private Accounts createNewAccount(Customer customer) {
