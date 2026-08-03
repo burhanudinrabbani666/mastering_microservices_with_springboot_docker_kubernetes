@@ -8,16 +8,23 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.eazybytes.accounts.constants.AccountsConstants;
 import com.eazybytes.accounts.dto.CustomerDto;
 import com.eazybytes.accounts.dto.ResponseDto;
-import com.eazybytes.constants.AccountsConstants;
+import com.eazybytes.accounts.service.IAccountsService;
+
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping(path = "/api", produces = { MediaType.APPLICATION_JSON_VALUE })
+@RequiredArgsConstructor
 public class AccountsController {
+
+    private final IAccountsService accountsService;
 
     @PostMapping(path = "/create")
     public ResponseEntity<ResponseDto> createAccount(@RequestBody CustomerDto customerDto) {
+        this.accountsService.createAccount(customerDto);
         ResponseDto responseDto = new ResponseDto(AccountsConstants.STATUS_201, AccountsConstants.MESSAGE_201);
         return ResponseEntity.status(HttpStatus.CREATED).body(responseDto);
     }

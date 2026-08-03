@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 import com.eazybytes.accounts.entity.Accounts;
 
 @Repository
-public interface AccountRepository extends JpaRepository<Accounts, Long> {
+public interface AccountsRepository extends JpaRepository<Accounts, Long> {
 
 }
