@@ -37,4 +37,15 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorResponseDto, HttpStatus.NOT_FOUND);
     }
 
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponseDto> handleErrorException(Exception exception, WebRequest webRequest) {
+        ErrorResponseDto errorResponseDto = new ErrorResponseDto();
+        errorResponseDto.setApiPath(webRequest.getDescription(false));
+        errorResponseDto.setErrorCode(HttpStatus.INTERNAL_SERVER_ERROR);
+        errorResponseDto.setErrorMessage(exception.getMessage());
+        errorResponseDto.setErrorTime(LocalDateTime.now());
+
+        return new ResponseEntity<>(errorResponseDto, HttpStatus.NOT_FOUND);
+    }
+
 }

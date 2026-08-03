@@ -69,7 +69,6 @@ public class AccountsController {
         }
 
         return ResponseEntity.status(statusCode).body(new ResponseDto(statusCodeString, message));
-
     }
 
 }

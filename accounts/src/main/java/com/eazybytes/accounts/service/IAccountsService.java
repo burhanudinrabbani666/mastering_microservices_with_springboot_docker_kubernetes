@@ -20,14 +20,14 @@ public interface IAccountsService {
     /**
      * 
      * @param customerDto - CustomerDto Object
-     * @return boolean indicating Account Details is successful or not
+     * @return boolean indicating update Account Details is successful or not
      */
     boolean updateCustomer(CustomerDto customerDto);
 
     /**
      * 
      * @param mobileNumber
-     * @return
+     * @return boolean indicating delete Account Details is successful or not
      */
     boolean deleteAccount(String mobileNumber);
 }
