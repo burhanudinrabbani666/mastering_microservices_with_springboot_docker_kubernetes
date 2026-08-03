@@ -23,4 +23,11 @@ public interface IAccountsService {
      * @return boolean indicating Account Details is successful or not
      */
     boolean updateCustomer(CustomerDto customerDto);
+
+    /**
+     * 
+     * @param mobileNumber
+     * @return
+     */
+    boolean deleteAccount(String mobileNumber);
 }

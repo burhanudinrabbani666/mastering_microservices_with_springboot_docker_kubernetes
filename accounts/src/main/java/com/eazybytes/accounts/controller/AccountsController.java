@@ -3,6 +3,7 @@ package com.eazybytes.accounts.controller;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -52,6 +53,23 @@ public class AccountsController {
         }
 
         return ResponseEntity.status(statusCode).body(new ResponseDto(statusCodeString, message));
+    }
+
+    @DeleteMapping("/delete")
+    public ResponseEntity<ResponseDto> deleteAccount(@RequestParam String mobileNumber) {
+        HttpStatus statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
+        String statusCodeString = AccountsConstants.STATUS_500;
+        String message = AccountsConstants.MESSAGE_500;
+
+        boolean isDeleted = this.accountsService.deleteAccount(mobileNumber);
+        if (isDeleted) {
+            statusCode = HttpStatus.OK;
+            statusCodeString = AccountsConstants.STATUS_200;
+            message = AccountsConstants.MESSAGE_200;
+        }
+
+        return ResponseEntity.status(statusCode).body(new ResponseDto(statusCodeString, message));
+
     }
 
 }
