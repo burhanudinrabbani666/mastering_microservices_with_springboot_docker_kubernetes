@@ -20,9 +20,8 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 import com.eazybytes.accounts.dto.ErrorResponseDto;
 
-import lombok.val;
-
 @ControllerAdvice
+
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(CustomerAlreadyExistsException.class)
