@@ -42,9 +42,9 @@ public class LoansController {
     public ResponseEntity<ResponseDto> createLoan(
             @RequestParam @Pattern(regexp = "(^$|[0-9]{10})", message = "Mobile number must be 10 digits") String mobileNumber) {
         iLoansService.createLoan(mobileNumber);
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(new ResponseDto(LoansConstants.STATUS_201, LoansConstants.MESSAGE_201));
+        return ResponseEntity.status(HttpStatus.CREATED).body(new ResponseDto(
+                LoansConstants.STATUS_201, LoansConstants.MESSAGE_201));
+
     }
 
     @Operation(summary = "Fetch Loan Details REST API", description = "REST API to fetch loan details based on a mobile number")
@@ -69,13 +69,11 @@ public class LoansController {
     public ResponseEntity<ResponseDto> updateLoanDetails(@Valid @RequestBody LoansDto loansDto) {
         boolean isUpdated = iLoansService.updateLoan(loansDto);
         if (isUpdated) {
-            return ResponseEntity
-                    .status(HttpStatus.OK)
-                    .body(new ResponseDto(LoansConstants.STATUS_200, LoansConstants.MESSAGE_200));
+            return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(
+                    LoansConstants.STATUS_200, LoansConstants.MESSAGE_200));
         } else {
-            return ResponseEntity
-                    .status(HttpStatus.EXPECTATION_FAILED)
-                    .body(new ResponseDto(LoansConstants.STATUS_417, LoansConstants.MESSAGE_417_UPDATE));
+            return ResponseEntity.status(HttpStatus.EXPECTATION_FAILED).body(new ResponseDto(
+                    LoansConstants.STATUS_417, LoansConstants.MESSAGE_417_UPDATE));
         }
     }
 
@@ -90,13 +88,11 @@ public class LoansController {
             @RequestParam @Pattern(regexp = "(^$|[0-9]{10})", message = "Mobile number must be 10 digits") String mobileNumber) {
         boolean isDeleted = iLoansService.deleteLoan(mobileNumber);
         if (isDeleted) {
-            return ResponseEntity
-                    .status(HttpStatus.OK)
-                    .body(new ResponseDto(LoansConstants.STATUS_200, LoansConstants.MESSAGE_200));
+            return ResponseEntity.status(HttpStatus.OK).body(new ResponseDto(
+                    LoansConstants.STATUS_200, LoansConstants.MESSAGE_200));
         } else {
-            return ResponseEntity
-                    .status(HttpStatus.EXPECTATION_FAILED)
-                    .body(new ResponseDto(LoansConstants.STATUS_417, LoansConstants.MESSAGE_417_DELETE));
+            return ResponseEntity.status(HttpStatus.EXPECTATION_FAILED).body(new ResponseDto(
+                    LoansConstants.STATUS_417, LoansConstants.MESSAGE_417_DELETE));
         }
     }
 
