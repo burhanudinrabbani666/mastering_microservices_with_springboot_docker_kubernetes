@@ -6,7 +6,9 @@ import java.util.Random;
 import org.springframework.stereotype.Service;
 
 import com.eazybytes.cards.constans.CardsConstants;
+import com.eazybytes.cards.dto.CardDto;
 import com.eazybytes.cards.entity.Card;
+import com.eazybytes.cards.mapper.CardMapper;
 import com.eazybytes.cards.repositry.CardRepository;
 import com.eazybytes.cards.service.ICardService;
 
@@ -27,9 +29,26 @@ public class CardServiceImpl implements ICardService {
     }
 
     @Override
-    public Card fetchCardByMobileNumber(String mobileNumber) {
+    public CardDto fetchCardByMobileNumber(String mobileNumber) {
         Card card = this.cardRepository.findByMobileNumber(mobileNumber).orElseThrow(() -> new RuntimeException());
-        return card;
+        return CardMapper.mapToCardDto(new CardDto(), card);
+    }
+
+    @Override
+    public boolean updateCard(CardDto cardDto) {
+        Card card = this.cardRepository.findByCardNumber(cardDto.getCardNumber())
+                .orElseThrow(() -> new RuntimeException());
+        CardMapper.mapToCard(cardDto, card);
+        System.out.println(card);
+        this.cardRepository.save(card);
+        return true;
+    }
+
+    @Override
+    public boolean deleteCard(String mobileNumber) {
+        Card card = this.cardRepository.findByMobileNumber(mobileNumber).orElseThrow(() -> new RuntimeException());
+        this.cardRepository.deleteById(card.getCardId());
+        return true;
     }
 
     private Card createNewCard(String mobileNumber) {

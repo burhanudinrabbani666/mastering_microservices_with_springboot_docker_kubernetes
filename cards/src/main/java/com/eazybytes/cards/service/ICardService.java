@@ -1,9 +1,13 @@
 package com.eazybytes.cards.service;
 
-import com.eazybytes.cards.entity.Card;
+import com.eazybytes.cards.dto.CardDto;
 
 public interface ICardService {
     void createCard(String mobileNumber);
 
-    Card fetchCardByMobileNumber(String mobileNumber);
+    CardDto fetchCardByMobileNumber(String mobileNumber);
+
+    boolean updateCard(CardDto cardDto);
+
+    boolean deleteCard(String mobileNumber);
 }

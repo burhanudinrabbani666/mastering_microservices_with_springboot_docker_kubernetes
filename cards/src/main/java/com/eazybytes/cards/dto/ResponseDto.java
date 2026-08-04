@@ -5,7 +5,7 @@ import lombok.Data;
 
 @Data
 @AllArgsConstructor
-public class SuccessResponseDto {
+public class ResponseDto {
     private String statusCode;
     private String statusMsg;
 }
