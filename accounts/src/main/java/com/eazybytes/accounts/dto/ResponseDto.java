@@ -9,7 +9,7 @@ import lombok.Data;
 @Schema(description = "Schema for holding successful response", name = "Success Response")
 public class ResponseDto {
 
-    @Schema(description = "Status code in the response", example = "200")
+    @Schema(description = "Status code in the response")
     private String statusCode;
 
     @Schema(description = "Status message in the response", example = "request processed successfully")

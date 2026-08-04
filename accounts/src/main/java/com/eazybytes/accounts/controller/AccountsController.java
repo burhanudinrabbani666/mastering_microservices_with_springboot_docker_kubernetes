@@ -66,9 +66,9 @@ public class AccountsController {
     })
     @PutMapping("/update")
     public ResponseEntity<ResponseDto> updateAccountDetail(@Valid @RequestBody CustomerDto customerDto) {
-        HttpStatus statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
-        String statusCodeString = AccountsConstants.STATUS_500;
-        String message = AccountsConstants.MESSAGE_500;
+        HttpStatus statusCode = HttpStatus.EXPECTATION_FAILED;
+        String statusCodeString = AccountsConstants.STATUS_417;
+        String message = AccountsConstants.MESSAGE_417_UPDATE;
 
         boolean isUpdated = this.accountsService.updateCustomer(customerDto);
         if (isUpdated) {
