@@ -6,8 +6,11 @@ import java.util.Random;
 import org.springframework.stereotype.Service;
 
 import com.eazybytes.cards.constans.CardsConstants;
+import com.eazybytes.cards.constans.ErrorMessages;
 import com.eazybytes.cards.dto.CardDto;
 import com.eazybytes.cards.entity.Card;
+import com.eazybytes.cards.exception.CardAlreadyExistException;
+import com.eazybytes.cards.exception.ResourceNotFoundException;
 import com.eazybytes.cards.mapper.CardMapper;
 import com.eazybytes.cards.repositry.CardRepository;
 import com.eazybytes.cards.service.ICardService;
@@ -23,21 +26,22 @@ public class CardServiceImpl implements ICardService {
     public void createCard(String mobileNumber) {
         Optional<Card> existCard = this.cardRepository.findByMobileNumber(mobileNumber);
         if (existCard.isPresent()) {
-            throw new RuntimeException();
+            throw new CardAlreadyExistException(ErrorMessages.CARD_ALREADY_EXIST);
         }
         this.cardRepository.save(this.createNewCard(mobileNumber));
     }
 
     @Override
     public CardDto fetchCardByMobileNumber(String mobileNumber) {
-        Card card = this.cardRepository.findByMobileNumber(mobileNumber).orElseThrow(() -> new RuntimeException());
+        Card card = this.cardRepository.findByMobileNumber(mobileNumber).orElseThrow(
+                () -> new ResourceNotFoundException("Mobile Number", "mobileNumber", mobileNumber));
         return CardMapper.mapToCardDto(new CardDto(), card);
     }
 
     @Override
     public boolean updateCard(CardDto cardDto) {
-        Card card = this.cardRepository.findByCardNumber(cardDto.getCardNumber())
-                .orElseThrow(() -> new RuntimeException());
+        Card card = this.cardRepository.findByCardNumber(cardDto.getCardNumber()).orElseThrow(
+                () -> new ResourceNotFoundException("Card Number", "cardNumber", cardDto.getCardNumber()));
         CardMapper.mapToCard(cardDto, card);
         System.out.println(card);
         this.cardRepository.save(card);
@@ -46,7 +50,8 @@ public class CardServiceImpl implements ICardService {
 
     @Override
     public boolean deleteCard(String mobileNumber) {
-        Card card = this.cardRepository.findByMobileNumber(mobileNumber).orElseThrow(() -> new RuntimeException());
+        Card card = this.cardRepository.findByMobileNumber(mobileNumber).orElseThrow(
+                () -> new ResourceNotFoundException("Mobile Number", "mobileNumber", mobileNumber));
         this.cardRepository.deleteById(card.getCardId());
         return true;
     }

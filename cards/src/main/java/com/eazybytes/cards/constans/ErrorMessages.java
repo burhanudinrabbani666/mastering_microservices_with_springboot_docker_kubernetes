@@ -16,4 +16,7 @@ public class ErrorMessages {
     public static final String INVALID_AMOUNT_USED = "Total amount used should be equal or greater than zero";
     public static final String INVALID_AVAILABLE_AMOUNT = "Total available amount should be equal or greater than zero";
 
+    // CARD
+    public static final String CARD_ALREADY_EXIST = "Card already exist";
+
 }
