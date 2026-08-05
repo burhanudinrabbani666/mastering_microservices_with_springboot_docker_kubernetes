@@ -1,5 +1,7 @@
 package com.eazybytes.cards.controller;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.eazybytes.cards.constans.CardsConstants;
 import com.eazybytes.cards.constans.ErrorMessages;
 import com.eazybytes.cards.dto.CardDto;
+import com.eazybytes.cards.dto.CardsContactInfoDto;
 import com.eazybytes.cards.dto.ErrorResponseDto;
 import com.eazybytes.cards.dto.ResponseDto;
 import com.eazybytes.cards.service.ICardService;
@@ -37,63 +40,99 @@ import lombok.RequiredArgsConstructor;
 @Validated
 public class CardController {
 
-    private final ICardService cardService;
+        private final ICardService cardService;
+        private final Environment environment;
+        private final CardsContactInfoDto cardsContactInfoDto;
 
-    @Operation(summary = "Create Card REST API", description = "REST API to create new Card inside EazyBank")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "HTTP Status CREATED"),
-            @ApiResponse(responseCode = "500", description = "HTTP Status Internal Server Error", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class)))
-    })
-    @PostMapping("/create")
-    public ResponseEntity<ResponseDto> createCard(
-            @Valid @RequestParam @Pattern(regexp = "(^$|[0-9]{10})", message = ErrorMessages.INVALID_MOBILE_NUMBER) String mobileNumber) {
-        this.cardService.createCard(mobileNumber);
-        return ResponseEntity.status(HttpStatus.CREATED).body(new ResponseDto(
-                CardsConstants.STATUS_201, CardsConstants.MESSAGE_201));
-    }
+        @Value("${build.version}")
+        private String buildVersion;
 
-    @Operation(summary = "Fetch Card Details REST API", description = "REST API to fetch card details based on a mobile number")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "HTTP Status OK"),
-            @ApiResponse(responseCode = "500", description = "HTTP Status Internal Server Error", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class)))
-    })
-    @GetMapping("/fetch")
-    public ResponseEntity<CardDto> fetchCardDetailsByMobileNumber(
-            @Valid @RequestParam @Pattern(regexp = CardsConstants.REGEX_PHONE_NUMBER, message = ErrorMessages.INVALID_MOBILE_NUMBER) String mobileNumber) {
-        CardDto card = this.cardService.fetchCardByMobileNumber(mobileNumber);
-        return ResponseEntity.status(HttpStatus.OK).body(card);
-    }
+        @Operation(summary = "Create Card REST API", description = "REST API to create new Card inside EazyBank")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "201", description = "HTTP Status CREATED"),
+                        @ApiResponse(responseCode = "500", description = "HTTP Status Internal Server Error", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class)))
+        })
+        @PostMapping("/create")
+        public ResponseEntity<ResponseDto> createCard(
+                        @Valid @RequestParam @Pattern(regexp = "(^$|[0-9]{10})", message = ErrorMessages.INVALID_MOBILE_NUMBER) String mobileNumber) {
+                this.cardService.createCard(mobileNumber);
+                return ResponseEntity.status(HttpStatus.CREATED).body(new ResponseDto(
+                                CardsConstants.STATUS_201, CardsConstants.MESSAGE_201));
+        }
 
-    @Operation(summary = "Update Card Details REST API", description = "REST API to update card details based on a card number")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "HTTP Status OK"),
-            @ApiResponse(responseCode = "417", description = "Expectation Failed"),
-            @ApiResponse(responseCode = "500", description = "HTTP Status Internal Server Error", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class)))
-    })
-    @PutMapping("/update")
-    public ResponseEntity<ResponseDto> updateCard(@Valid @RequestBody CardDto cardDto) {
-        boolean isUpdated = this.cardService.updateCard(cardDto);
-        HttpStatus statusCode = isUpdated ? HttpStatus.OK : HttpStatus.EXPECTATION_FAILED;
-        String statusCodeString = isUpdated ? CardsConstants.STATUS_200 : CardsConstants.MESSAGE_417_UPDATE;
-        String message = isUpdated ? CardsConstants.MESSAGE_200 : CardsConstants.MESSAGE_417_UPDATE;
+        @Operation(summary = "Fetch Card Details REST API", description = "REST API to fetch card details based on a mobile number")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "200", description = "HTTP Status OK"),
+                        @ApiResponse(responseCode = "500", description = "HTTP Status Internal Server Error", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class)))
+        })
+        @GetMapping("/fetch")
+        public ResponseEntity<CardDto> fetchCardDetailsByMobileNumber(
+                        @Valid @RequestParam @Pattern(regexp = CardsConstants.REGEX_PHONE_NUMBER, message = ErrorMessages.INVALID_MOBILE_NUMBER) String mobileNumber) {
+                CardDto card = this.cardService.fetchCardByMobileNumber(mobileNumber);
+                return ResponseEntity.status(HttpStatus.OK).body(card);
+        }
 
-        return ResponseEntity.status(statusCode).body(new ResponseDto(statusCodeString, message));
-    }
+        @Operation(summary = "Update Card Details REST API", description = "REST API to update card details based on a card number")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "200", description = "HTTP Status OK"),
+                        @ApiResponse(responseCode = "417", description = "Expectation Failed"),
+                        @ApiResponse(responseCode = "500", description = "HTTP Status Internal Server Error", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class)))
+        })
+        @PutMapping("/update")
+        public ResponseEntity<ResponseDto> updateCard(@Valid @RequestBody CardDto cardDto) {
+                boolean isUpdated = this.cardService.updateCard(cardDto);
+                HttpStatus statusCode = isUpdated ? HttpStatus.OK : HttpStatus.EXPECTATION_FAILED;
+                String statusCodeString = isUpdated ? CardsConstants.STATUS_200 : CardsConstants.MESSAGE_417_UPDATE;
+                String message = isUpdated ? CardsConstants.MESSAGE_200 : CardsConstants.MESSAGE_417_UPDATE;
 
-    @Operation(summary = "Delete Card Details REST API", description = "REST API to delete Card details based on a mobile number")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "HTTP Status OK"),
-            @ApiResponse(responseCode = "417", description = "Expectation Failed"),
-            @ApiResponse(responseCode = "500", description = "HTTP Status Internal Server Error", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class)))
-    })
-    @DeleteMapping("/delete")
-    public ResponseEntity<ResponseDto> deleteCard(
-            @Valid @RequestParam @Pattern(regexp = CardsConstants.REGEX_PHONE_NUMBER, message = ErrorMessages.INVALID_MOBILE_NUMBER) String mobileNumber) {
-        boolean isDeleted = this.cardService.deleteCard(mobileNumber);
-        HttpStatus statusCode = isDeleted ? HttpStatus.OK : HttpStatus.EXPECTATION_FAILED;
-        String statusCodeString = isDeleted ? CardsConstants.STATUS_200 : CardsConstants.MESSAGE_417_DELETE;
-        String message = isDeleted ? CardsConstants.MESSAGE_200 : CardsConstants.MESSAGE_417_DELETE;
+                return ResponseEntity.status(statusCode).body(new ResponseDto(statusCodeString, message));
+        }
 
-        return ResponseEntity.status(statusCode).body(new ResponseDto(statusCodeString, message));
-    }
+        @Operation(summary = "Delete Card Details REST API", description = "REST API to delete Card details based on a mobile number")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "200", description = "HTTP Status OK"),
+                        @ApiResponse(responseCode = "417", description = "Expectation Failed"),
+                        @ApiResponse(responseCode = "500", description = "HTTP Status Internal Server Error", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class)))
+        })
+        @DeleteMapping("/delete")
+        public ResponseEntity<ResponseDto> deleteCard(
+                        @Valid @RequestParam @Pattern(regexp = CardsConstants.REGEX_PHONE_NUMBER, message = ErrorMessages.INVALID_MOBILE_NUMBER) String mobileNumber) {
+                boolean isDeleted = this.cardService.deleteCard(mobileNumber);
+                HttpStatus statusCode = isDeleted ? HttpStatus.OK : HttpStatus.EXPECTATION_FAILED;
+                String statusCodeString = isDeleted ? CardsConstants.STATUS_200 : CardsConstants.MESSAGE_417_DELETE;
+                String message = isDeleted ? CardsConstants.MESSAGE_200 : CardsConstants.MESSAGE_417_DELETE;
+
+                return ResponseEntity.status(statusCode).body(new ResponseDto(statusCodeString, message));
+        }
+
+        @Operation(summary = "Get build information", description = "Get build information that is depolyed into accounts microservice")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "200", description = "HTTP Status OK"),
+                        @ApiResponse(responseCode = "500", description = "HTTP Status Internal Server Error", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class)))
+        })
+        @GetMapping("/build-info")
+        public ResponseEntity<String> getBuildInfo() {
+                return ResponseEntity.status(HttpStatus.OK).body(this.buildVersion);
+        }
+
+        @Operation(summary = "Get Java version information", description = "Get Java version information that is depolyed into accounts microservice")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "200", description = "HTTP Status OK"),
+                        @ApiResponse(responseCode = "500", description = "HTTP Status Internal Server Error", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class)))
+        })
+        @GetMapping("/java-version")
+        public ResponseEntity<String> getJavaVersion() {
+                return ResponseEntity.status(HttpStatus.OK).body(environment.getProperty("JAVA_HOME"));
+        }
+
+        @Operation(summary = "Get Contact information", description = "Get Contact information details that can be reached out in case of any issues")
+        @ApiResponses({
+                        @ApiResponse(responseCode = "200", description = "HTTP Status OK"),
+                        @ApiResponse(responseCode = "500", description = "HTTP Status Internal Server Error", content = @Content(schema = @Schema(implementation = ErrorResponseDto.class)))
+        })
+        @GetMapping("/contact-info")
+        public ResponseEntity<CardsContactInfoDto> getContactInfo() {
+                return ResponseEntity.status(HttpStatus.OK).body(this.cardsContactInfoDto);
+        }
+
 }

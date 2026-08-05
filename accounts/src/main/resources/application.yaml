@@ -20,7 +20,7 @@ spring:
             - "application_prod.yaml"
     profiles:
         active:
-            - "qa"
+            - "${SPRING_PROFILES_ACTIVE:default}"
 
 logging:
     pattern:
