@@ -102,9 +102,6 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
-					<image>
-						<name>burhanudinrabbani/${project.artifactId}:s4</name>
-					</image>
 					<excludes>
 						<exclude>
 							<groupId>org.projectlombok</groupId>
@@ -149,6 +146,16 @@
 					</execution>
 				</executions>
 			</plugin>
+			<plugin>
+    	    	<groupId>com.google.cloud.tools</groupId>
+    	    	<artifactId>jib-maven-plugin</artifactId>
+    	    	<version>3.5.2</version>
+    	    	<configuration>
+    	    	  <to>
+    	    	    <image>burhanudinrabbani/${project.artifactId}:s4</image>
+    	    	  </to>
+    	    	</configuration>
+    	  	</plugin>
 		</plugins>
 	</build>
 
