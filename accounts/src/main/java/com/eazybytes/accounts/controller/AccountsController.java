@@ -37,13 +37,11 @@ import lombok.RequiredArgsConstructor;
 public class AccountsController {
 
 	private final IAccountsService accountsService;
+	private final Environment environment;
+	private final AccountsContactInfoDto accountsContactInfoDto;
 
 	@Value("${build.version}")
 	private String buildVersion;
-
-	private final Environment environment;
-
-	private final AccountsContactInfoDto accountsContactInfoDto;
 
 	@Operation(summary = "Create Account REST API", description = "REST API to create new Customer &  Account inside EazyBank")
 	@ApiResponses({
