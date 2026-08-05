@@ -29,7 +29,10 @@
             "name": "LoansApplication",
             "request": "launch",
             "mainClass": "com.eazybytes.loans.LoansApplication",
-            "projectName": "loans"
+            "projectName": "loans",
+            "env": {
+                "SPRING_PROFILES_ACTIVE": "prod"
+            }
         }
     ]
 }

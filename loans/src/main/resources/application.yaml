@@ -20,7 +20,7 @@ spring:
             - "application_prod.yaml"
     profiles:
         active:
-            - "${SPRING_PROFILES_ACTIVE:default}"
+            - "${SPRING_PROFILES_ACTIVE:qa}"
 
 build:
     version: "3.0"
