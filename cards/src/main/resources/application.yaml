@@ -21,6 +21,17 @@ spring:
     profiles:
         active:
             - "${SPRING_PROFILES_ACTIVE:qa}"
+    rabbitmq:
+        host: "localhost"
+        port: 5672
+        username: "guest"
+        password: "guest"
+
+management:
+    endpoints:
+        web:
+            exposure:
+                include: "*"
 
 logging:
     pattern:
